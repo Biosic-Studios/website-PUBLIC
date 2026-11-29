@@ -52,98 +52,93 @@
 </header>
 
 <main id="main">
-  <section class="hero">
+  <section class="hero" aria-labelledby="contact-h">
     <div class="wrap stack-lg">
       <div class="stack">
-        <span class="eyebrow">Work with us</span>
-        <h1>LET'S TALK</h1>
-        <p class="lede">Partnerships and publishing, business guidance, AI mentorship, press or game feedback: pick a topic below, or just write to us.</p>
+        <h1 id="contact-h">Work with us</h1>
+        <p class="lede">Partnerships and publishing, business guidance, AI mentorship, press or game feedback. One email reaches us.</p>
       </div>
-      <div class="stack">
-        <div class="copy-row"><a class="email-big" href="mailto:partners@biosicstudios.com">partners@biosicstudios.com</a><button class="copy needs-js" type="button" data-copy="partners@biosicstudios.com">Copy</button></div>
-        <div class="btns"><a class="btn primary" href="mailto:partners@biosicstudios.com">Email us</a><a class="btn ghost needs-js" href="#compose">Write it here ↓</a></div>
-      </div>
+      <div class="copy-row"><a class="email-big" href="mailto:partners@biosicstudios.com">partners@biosicstudios.com</a><button class="copy needs-js" type="button" data-copy="partners@biosicstudios.com">Copy</button></div>
     </div>
   </section>
 
   <section class="band" aria-labelledby="help-h">
-    <div class="wrap stack-lg">
-      <div class="stack">
-        <span class="eyebrow">Topics</span>
-        <h2 id="help-h">How we can help</h2>
+    <div class="wrap contact-grid">
+      <div class="stack-lg">
+        <div class="stack">
+          <h2 id="help-h">Pick a topic</h2>
+          <p class="muted">Each one starts an email with the right subject. <span class="needs-js">Or choose Write it here to draft it on this page.</span></p>
+        </div>
+        <ul class="topics">
+          <li id="topic-partner">
+            <p class="for">Publishers, studios &amp; brands</p>
+            <h3>Partnerships &amp; publishing</h3>
+            <p class="muted">Publishing, co-development, cross-promotion and licensing.</p>
+            <p class="links"><a href="mailto:partners@biosicstudios.com?subject=Partnership%20inquiry&amp;body=Tell%20us%20who%20you%20are%20and%20what%20you%20have%20in%20mind.%0A%0A">Email about this</a><button class="linkish needs-js" type="button" data-pick-topic="partner">Write it here</button></p>
+          </li>
+          <li id="topic-business">
+            <p class="for">Founders &amp; small teams</p>
+            <h3>Business guidance</h3>
+            <p class="muted">Practical help planning, positioning and launching a product or studio.</p>
+            <p class="links"><a href="mailto:partners@biosicstudios.com?subject=Business%20guidance&amp;body=What%20are%20you%20building%2C%20and%20where%20would%20guidance%20help%20most%3F%0A%0A">Email about this</a><button class="linkish needs-js" type="button" data-pick-topic="business">Write it here</button></p>
+          </li>
+          <li id="topic-ai">
+            <p class="for">Individuals &amp; teams</p>
+            <h3>AI mentorship</h3>
+            <p class="muted">Hands-on mentoring for putting AI tools to work: prototyping, workflows and automation, used responsibly.</p>
+            <p class="links"><a href="mailto:partners@biosicstudios.com?subject=AI%20mentorship&amp;body=What%20would%20you%20like%20to%20do%20with%20AI%2C%20and%20where%20are%20you%20starting%20from%3F%0A%0A">Email about this</a><button class="linkish needs-js" type="button" data-pick-topic="ai">Write it here</button></p>
+          </li>
+          <li id="topic-press">
+            <p class="for">Journalists, streamers &amp; YouTubers</p>
+            <h3>Press &amp; creators</h3>
+            <p class="muted">Interviews, coverage and streaming. Logos and screenshots are in the <a href="/press/">press kit</a>.</p>
+            <p class="links"><a href="mailto:partners@biosicstudios.com?subject=Press%20%26%20creators&amp;body=Your%20outlet%20or%20channel%2C%20and%20what%20you%20are%20working%20on.%0A%0A">Email about this</a><button class="linkish needs-js" type="button" data-pick-topic="press">Write it here</button></p>
+          </li>
+          <li id="topic-playtest">
+            <p class="for">Players</p>
+            <h3>Hungerhold feedback</h3>
+            <p class="muted">Played <a href="https://biosicstudios.itch.io/hungerhold" rel="noopener">Hungerhold</a>? Bugs, ideas and how your family fared all help.</p>
+            <p class="links"><a href="mailto:partners@biosicstudios.com?subject=Hungerhold%20feedback&amp;body=What%20happened%2C%20and%20on%20what%20device%3F%0A%0A">Email about this</a><button class="linkish needs-js" type="button" data-pick-topic="playtest">Write it here</button></p>
+          </li>
+          <li id="topic-art">
+            <p class="for">Pixel artists, composers &amp; sound designers</p>
+            <h3>Art &amp; music commissions</h3>
+            <p class="muted">We commission human-made art and sound for Hungerhold. Every contributor is credited.</p>
+            <p class="links"><a href="mailto:partners@biosicstudios.com?subject=Art%20%26%20music%20commissions&amp;body=A%20link%20to%20your%20portfolio%2C%20and%20what%20you%20would%20love%20to%20make.%0A%0A">Email about this</a><button class="linkish needs-js" type="button" data-pick-topic="art">Write it here</button></p>
+          </li>
+        </ul>
       </div>
-      <div class="grid">
-        <article class="card topic" id="topic-partner">
-          <span class="for">Publishers, studios &amp; brands</span>
-          <h3>Partnerships &amp; publishing</h3>
-          <p class="muted">Publishing, co-development, cross-promotion and licensing.</p>
-          <div class="links"><a href="mailto:partners@biosicstudios.com?subject=Partnership%20inquiry&amp;body=Tell%20us%20who%20you%20are%20and%20what%20you%20have%20in%20mind.%0A%0A">Email about this</a><button class="linkish needs-js" type="button" data-pick-topic="partner">Write it here</button></div>
-        </article>
-        <article class="card topic" id="topic-business">
-          <span class="for">Founders &amp; small teams</span>
-          <h3>Business guidance</h3>
-          <p class="muted">Practical help planning, positioning and launching a product or studio.</p>
-          <div class="links"><a href="mailto:partners@biosicstudios.com?subject=Business%20guidance&amp;body=What%20are%20you%20building%2C%20and%20where%20would%20guidance%20help%20most%3F%0A%0A">Email about this</a><button class="linkish needs-js" type="button" data-pick-topic="business">Write it here</button></div>
-        </article>
-        <article class="card topic" id="topic-ai">
-          <span class="for">Individuals &amp; teams</span>
-          <h3>AI mentorship</h3>
-          <p class="muted">Hands-on mentoring for putting AI tools to work: prototyping, workflows and automation, used responsibly.</p>
-          <div class="links"><a href="mailto:partners@biosicstudios.com?subject=AI%20mentorship&amp;body=What%20would%20you%20like%20to%20do%20with%20AI%2C%20and%20where%20are%20you%20starting%20from%3F%0A%0A">Email about this</a><button class="linkish needs-js" type="button" data-pick-topic="ai">Write it here</button></div>
-        </article>
-        <article class="card topic" id="topic-press">
-          <span class="for">Journalists, streamers &amp; YouTubers</span>
-          <h3>Press &amp; creators</h3>
-          <p class="muted">Interviews, coverage and streaming. Logos and screenshots are in the <a href="/press/">press kit</a>.</p>
-          <div class="links"><a href="mailto:partners@biosicstudios.com?subject=Press%20%26%20creators&amp;body=Your%20outlet%20or%20channel%2C%20and%20what%20you%20are%20working%20on.%0A%0A">Email about this</a><button class="linkish needs-js" type="button" data-pick-topic="press">Write it here</button></div>
-        </article>
-        <article class="card topic" id="topic-playtest">
-          <span class="for">Players</span>
-          <h3>Hungerhold feedback</h3>
-          <p class="muted">Played <a href="https://biosicstudios.itch.io/hungerhold" rel="noopener">Hungerhold</a>? Bugs, ideas and how your family fared all help.</p>
-          <div class="links"><a href="mailto:partners@biosicstudios.com?subject=Hungerhold%20feedback&amp;body=What%20happened%2C%20and%20on%20what%20device%3F%0A%0A">Email about this</a><button class="linkish needs-js" type="button" data-pick-topic="playtest">Write it here</button></div>
-        </article>
-        <article class="card topic" id="topic-art">
-          <span class="for">Pixel artists, composers &amp; sound designers</span>
-          <h3>Art &amp; music commissions</h3>
-          <p class="muted">We commission human-made art and sound for Hungerhold. Every contributor is credited.</p>
-          <div class="links"><a href="mailto:partners@biosicstudios.com?subject=Art%20%26%20music%20commissions&amp;body=A%20link%20to%20your%20portfolio%2C%20and%20what%20you%20would%20love%20to%20make.%0A%0A">Email about this</a><button class="linkish needs-js" type="button" data-pick-topic="art">Write it here</button></div>
-        </article>
-      </div>
-    </div>
-  </section>
 
-  <section id="compose" class="needs-js" aria-labelledby="compose-h">
-    <div class="wrap stack-lg">
-      <div class="stack">
-        <span class="eyebrow">Write to us</span>
-        <h2 id="compose-h">Draft your email</h2>
-        <p class="muted">Nothing is sent from this page. It fills in an email for you to send from your own account.</p>
+      <div id="compose" class="compose needs-js" aria-labelledby="compose-h">
+        <div class="stack">
+          <h2 id="compose-h">Draft your email</h2>
+          <p class="muted small">Nothing is sent from this page. It fills in an email for you to send from your own account.</p>
+        </div>
+        <form class="composer" data-composer data-to="partners@biosicstudios.com">
+          <label><span>Topic</span>
+            <select name="topic">
+                <option value="partner" data-subject="Partnership inquiry" data-prompt="Tell us who you are and what you have in mind.">Partnerships &amp; publishing</option>
+                <option value="business" data-subject="Business guidance" data-prompt="What are you building, and where would guidance help most?">Business guidance</option>
+                <option value="ai" data-subject="AI mentorship" data-prompt="What would you like to do with AI, and where are you starting from?">AI mentorship</option>
+                <option value="press" data-subject="Press &amp; creators" data-prompt="Your outlet or channel, and what you are working on.">Press &amp; creators</option>
+                <option value="playtest" data-subject="Hungerhold feedback" data-prompt="What happened, and on what device?">Hungerhold feedback</option>
+                <option value="art" data-subject="Art &amp; music commissions" data-prompt="A link to your portfolio, and what you would love to make.">Art &amp; music commissions</option>
+                <option value="other" data-subject="Hello from biosicstudios.com" data-prompt="How can we help?">Something else</option>
+            </select>
+          </label>
+          <div class="row2">
+            <label><span>Your name</span> <input name="name" autocomplete="name"></label>
+            <label><span>Company or project <span class="small">(optional)</span></span> <input name="company" autocomplete="organization"></label>
+          </div>
+          <label><span>Message</span> <textarea name="message" rows="6"></textarea></label>
+          <div class="btns">
+            <button class="btn primary" type="submit">Open in my email app</button>
+            <a class="btn ghost" data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=partners@biosicstudios.com" rel="noopener" target="_blank">Open in Gmail</a>
+            <button class="copy" type="button" data-copy="" data-copy-message>Copy message</button>
+          </div>
+          <p class="note">Using Outlook or another webmail? Choose Copy message and paste it into a new email to partners@biosicstudios.com.</p>
+        </form>
       </div>
-      <form class="card composer" data-composer data-to="partners@biosicstudios.com">
-        <label><span>Topic</span>
-          <select name="topic">
-              <option value="partner" data-subject="Partnership inquiry" data-prompt="Tell us who you are and what you have in mind.">Partnerships &amp; publishing</option>
-              <option value="business" data-subject="Business guidance" data-prompt="What are you building, and where would guidance help most?">Business guidance</option>
-              <option value="ai" data-subject="AI mentorship" data-prompt="What would you like to do with AI, and where are you starting from?">AI mentorship</option>
-              <option value="press" data-subject="Press &amp; creators" data-prompt="Your outlet or channel, and what you are working on.">Press &amp; creators</option>
-              <option value="playtest" data-subject="Hungerhold feedback" data-prompt="What happened, and on what device?">Hungerhold feedback</option>
-              <option value="art" data-subject="Art &amp; music commissions" data-prompt="A link to your portfolio, and what you would love to make.">Art &amp; music commissions</option>
-              <option value="other" data-subject="Hello from biosicstudios.com" data-prompt="How can we help?">Something else</option>
-          </select>
-        </label>
-        <div class="row2">
-          <label><span>Your name</span> <input name="name" autocomplete="name"></label>
-          <label><span>Company or project <span class="small">(optional)</span></span> <input name="company" autocomplete="organization"></label>
-        </div>
-        <label><span>Message</span> <textarea name="message" rows="6"></textarea></label>
-        <div class="btns">
-          <button class="btn primary" type="submit">Open in my email app</button>
-          <a class="btn ghost" data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=partners@biosicstudios.com" rel="noopener" target="_blank">Open in Gmail</a>
-          <button class="copy" type="button" data-copy="" data-copy-message>Copy message</button>
-        </div>
-        <p class="note">Using Outlook or another webmail? Choose “Copy message” and paste it into a new email to partners@biosicstudios.com.</p>
-      </form>
     </div>
   </section>
 </main>
@@ -152,6 +147,7 @@
   <div class="wrap">
     <div class="about stack">
       <a class="brand" href="/"><img src="/assets/brand/astronaut-80.webp" alt="" width="62" height="80">BIOSIC <span>STUDIOS</span></a>
+      <p class="sign-off">Thanks for floating by.</p>
       <p>Game development. App design. Endless fun.</p>
       <div class="copy-row"><a href="mailto:partners@biosicstudios.com">partners@biosicstudios.com</a><button class="copy needs-js" type="button" data-copy="partners@biosicstudios.com">Copy</button></div>
     </div>
@@ -182,7 +178,7 @@
         <li><a href="https://twitter.com/biosicstudios" rel="noopener">X / Twitter</a></li>
       </ul>
     </div>
-    <p class="legal">© 2026 Biosic Studios · Thanks for floating by ✦ · <a href="/privacy/">Privacy</a></p>
+    <p class="legal"><span>© 2026 Biosic Studios</span> <a href="/privacy/">Privacy</a></p>
   </div>
 </footer>
 </body>

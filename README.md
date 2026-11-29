@@ -24,7 +24,7 @@ Open a pull request; merging to `main` publishes in about a minute.
 node tools/new-game.mjs star-farm "Star Farm" "A cozy farming game on a drifting space station." --status dev --accent water
 ```
 
-This creates `site/<slug>/index.html` and adds a card to the home page ("More from Biosic"), a section to the All games page (`/games/`), a link to every footer and an entry to the sitemap. Then:
+This creates `site/<slug>/index.html` and adds a row to the home page's game list ("Keep playing"), a section to the All games page (`/games/`), a link to every footer and an entry to the sitemap. Then:
 
 1. Add the cover image at `site/<slug>/img/cover.png` (16:9, about 1280×720).
 2. Fill in the remaining `{{PLACEHOLDERS}}` it lists. The checker won't pass until they're done.
@@ -36,12 +36,13 @@ A new **Levitating Larry** game also goes in the header's Larry dropdown (`<deta
 
 ## Home page
 
-1. **Flagship hero:** Hungerhold and the current version badge (`v3.0 · out now`). Update it, and the page meta, when a version ships.
-2. **What's new** (`#new`): the latest Hungerhold update, linking to the full notes on `/hungerhold/#new`.
-3. **More from Biosic** (`#games`): one card per game.
+1. **Hero** (`.valley`): Hungerhold and the current version badge (`v3.0 out now`) on the game's own dusk sky, with the real hillside capture full width under it. Update the badge, and the page meta, when a version ships.
+   The page's sky (`--dusk`, `#694448`) and ground (`--earth`, `#221b17`) are that capture's own top and bottom rows, which is why there's no visible edge around the picture. If the hero picture ever changes, sample its top and bottom rows again and update both tokens, or a seam appears.
+2. **What's new** (`#new`): the latest Hungerhold update on the earth under the hill, beside a real death-stone capture, linking to the full notes on `/hungerhold/#new`.
+3. **Keep playing** (`#games`): a game-select list, one row per game (`article.game-card` inside `.lineup`). The game's name is the row's main link; pointing at a row (or tabbing to it) shows a pixel cursor in the game's color.
 4. **Studio trailer** (`#trailer`) and **Work with us** (`#contact`).
 
-`/games/` lists every game with its details (genre, where to play, price). Keep it in step with the home cards; the checker fails if a home card has no section there.
+`/games/` lists every game with its details (genre, where to play, price). Keep it in step with the home rows; the checker fails if a home row has no section there.
 
 ## Visit stats
 
@@ -56,7 +57,8 @@ Empty means off, and only biosicstudios.com is counted (local previews never are
 ## Brand
 
 - **Logo:** `site/assets/brand/`. The site uses the `.webp` files; the `.png` files are the press-kit downloads.
-- **Colors:** space black (`#0E1116`) with logo blue (`#0084C4` / `#3FA9E6`) for the studio.
+- **Colors:** space black (`#0E1116`) with logo blue (`#0084C4` / `#3FA9E6`) for the studio. The home hero adds Hungerhold's dusk (`#694448`) and earth (`#221b17`), sampled from the hillside capture, with cream text (`#F3E7D7`).
+- **House style:** labels and buttons in sentence case (no all-caps eyebrows), no arrows on links, small corners (4 to 10px).
 - **Game accents:** each page sets `--accent` (Hungerhold `var(--ember)`, Levitating Larry `theme-sun`), and links, buttons and highlights follow it.
 - **Fonts:** Pixelify Sans for headings and buttons, Atkinson Hyperlegible Next for everything else.
 - **Levitating Larry:** `site/levitating-larry/img/larry.png` is a tiny 22×29 sprite. Show it with the `.sprite` class (inside a `.frame.space-frame.warm`) so it scales up pixel-sharp.

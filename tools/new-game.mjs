@@ -5,7 +5,7 @@
 //   node tools/new-game.mjs star-farm "Star Farm" "A cozy farming game on a drifting space station." --status dev --accent water
 //
 // It creates site/<slug>/index.html from tools/game-page.template.html, then adds a
-// card to the home page's "More from Biosic" grid, a section to the All games page
+// row to the home page's "Keep playing" game list, a section to the All games page
 // (/games/), a link to every footer, and an entry to sitemap.xml. Anything it can't know (cover art, features, links) is left as a
 // {{PLACEHOLDER}} that tools/check-site.mjs flags until you fill it in.
 import fs from 'node:fs';
@@ -21,6 +21,8 @@ const STATUS = {
   classic: '<span class="badge classic">Classic</span>',
   soon: '<span class="badge soon">Coming soon</span>',
 };
+// The same status as a short line for the home page's game list ("Keep playing").
+const STATUS_LINE = { dev: 'In development.', play: 'Free to play.', classic: 'A classic.', soon: 'Coming soon.' };
 const ACCENTS = ['ember', 'sun', 'leaf', 'water', 'sky-hi'];
 
 function fail(msg) {
@@ -78,21 +80,18 @@ let page = fs.readFileSync(TEMPLATE, 'utf8')
 fs.mkdirSync(path.join(SITE, slug, 'img'), { recursive: true });
 fs.writeFileSync(path.join(SITE, slug, 'index.html'), page);
 
-// ---- 2. Home: a card in the "More from Biosic" grid
+// ---- 2. Home: a row in the "Keep playing" game list
 const home = path.join(SITE, 'index.html');
 insertAbove(home, '<!-- games:cards:end', `<article class="game-card" data-game="${slug}" style="--accent: ${accent}">
-  <a class="frame-link" href="/${slug}/" tabindex="-1" aria-hidden="true">
-    <div class="frame">
-      <span class="fallback">${CAPS}</span>
-      <img src="${cover}" loading="lazy" decoding="async" alt="">
-    </div>
-  </a>
-  <div class="body">
-    <div class="badges">${badge}</div>
-    <h3>${NAME}</h3>
-    <p class="muted">${PITCH}</p>
-    <div class="links"><a href="/${slug}/">See ${NAME} →</a></div>
+  <div class="frame">
+    <span class="fallback">${CAPS}</span>
+    <img src="${cover}" loading="lazy" decoding="async" alt="">
   </div>
+  <div class="body">
+    <h3><a href="/${slug}/">${NAME}</a></h3>
+    <p><span class="status">${STATUS_LINE[opts.status]}</span> ${PITCH}</p>
+  </div>
+  <div class="links"><a href="/${slug}/">See ${NAME}</a></div>
 </article>
 `);
 
@@ -129,7 +128,7 @@ fs.writeFileSync(sitemap, fs.readFileSync(sitemap, 'utf8')
 const left = [...new Set(page.match(/\{\{[^}]+\}\}/g) || [])];
 console.log(`✓ Added ${name}:
   • site/${slug}/index.html (new page)
-  • a card on the home page (More from Biosic) and a section on /games/
+  • a row in the home page's game list (Keep playing) and a section on /games/
   • footer link on ${footerFiles.length} files, sitemap entry
 
 Next:
@@ -137,5 +136,5 @@ Next:
   2. Fill in the ${left.length} remaining placeholders in site/${slug}/index.html:
      ${left.join(', ')}
      (delete the trailer section if there's no video yet)
-  3. Point the home card's link at a store or play link if it has one.
+  3. Point the home row's links at a store or play link if it has one.
   4. node tools/check-site.mjs, then preview: python3 -m http.server 8000 -d site`);

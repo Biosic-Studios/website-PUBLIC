@@ -95,8 +95,8 @@ for (const [page, src] of Object.entries(shells)) {
   if (footerOf(src) !== footerOf(html['index.html'])) report(page, 'site footer differs from the home page (keep footers in sync)');
 }
 
-// Home: one card per game, and every game page on the site is linked from a card
-// (or from the flagship hero at the top).
+// Home: one row per game in the game list, and every game page on the site is linked
+// from a row (or from the hero at the top: .valley on home, .flagship on game pages).
 const home = html['index.html'];
 const cardBlocks = [...home.matchAll(/<article class="game-card[^"]*" data-game="([^"]+)"[\s\S]*?<\/article>/g)];
 const cards = new Set();
@@ -104,7 +104,7 @@ for (const [, game] of cardBlocks) {
   if (cards.has(game)) report('index.html', `two game cards for "${game}"`);
   cards.add(game);
 }
-const flagship = block(home, /<section class="flagship"[\s\S]*?<\/section>/);
+const flagship = block(home, /<section class="(?:valley|flagship)"[\s\S]*?<\/section>/);
 const cardLinks = new Set([...cardBlocks.map(([b]) => b), flagship].flatMap((b) => [...b.matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1])));
 for (const page of pages) {
   if (!/"@type":"VideoGame"/.test(html[page])) continue;

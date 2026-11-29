@@ -42,6 +42,14 @@
   --sky: #0084c4;     /* logo blue: large text, graphics */
   --sky-hi: #3fa9e6;  /* logo blue tint for small text (7:1) */
 
+  /* Hungerhold's valley, sampled from the hillside capture: its top row is
+     dusk sky and its bottom row is bare earth, so the page can carry on from
+     the screenshot with no seam (home page). */
+  --dusk: #694448;
+  --earth: #221b17;
+  --cream: #f3e7d7;      /* 6.8:1 on --dusk, 13.9:1 on --earth */
+  --cream-dim: #d6c8b5;  /* 5.1:1 on --dusk, 10.3:1 on --earth */
+
   /* The page accent. Studio pages use logo blue; game pages override it
      (style="--accent: var(--ember)"). Links, eyebrows, focus rings, primary
      buttons and glows all follow it. */
@@ -55,7 +63,7 @@
   /* Layout */
   --maxw: 1160px;
   --gutter: clamp(16px, 4vw, 32px);
-  --radius: 14px;
+  --radius: 8px;
   --header-h: 84px;
 }
 
@@ -98,7 +106,7 @@ section { padding-block: clamp(56px, 8vw, 104px); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
 .grid.games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 .grid.pairs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
-.grid > *, .grid3 > *, .split > *, .mini-games > *, .versions > * { min-width: 0; } /* big images can't stretch a column */
+.grid > *, .grid3 > *, .split > *, .mini-games > * { min-width: 0; } /* big images can't stretch a column */
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 860px) {
   .split { grid-template-columns: 1fr; }
@@ -111,12 +119,8 @@ section { padding-block: clamp(56px, 8vw, 104px); }
 .section-head > a:hover { text-decoration: underline; }
 
 /* ---------- Type helpers ---------- */
-.eyebrow {
-  font-family: var(--body); font-weight: 700; font-size: 0.8rem;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
-}
+.eyebrow { font-family: var(--body); font-weight: 700; font-size: 0.95rem; color: var(--accent); }
 .eyebrow.sky { color: var(--sky-hi); }
-.eyebrow::before { content: "✦"; content: "✦" / ""; margin-right: 0.55em; font-size: 0.9em; }
 .lede { font-size: clamp(1.1rem, 0.6vw + 1rem, 1.3rem); color: var(--dust); line-height: 1.55; }
 /* The big line under a game's name ("Every life teaches the next.") */
 .tagline { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 1.6vw + 1.1rem, 2.3rem); line-height: 1.15; letter-spacing: 0.01em; color: var(--accent); text-wrap: balance; }
@@ -144,7 +148,7 @@ html:not(.js) .needs-js { display: none !important; }
   background: rgb(20 25 32 / 0.8);
   backdrop-filter: saturate(150%) blur(12px);
   -webkit-backdrop-filter: saturate(150%) blur(12px);
-  border: 1px solid var(--line); border-radius: 18px;
+  border: 1px solid var(--line); border-radius: 10px;
   box-shadow: 0 14px 34px -20px rgb(0 0 0 / 0.95), inset 0 1px 0 rgb(255 255 255 / 0.04);
 }
 .brand {
@@ -188,7 +192,7 @@ html:not(.js) .needs-js { display: none !important; }
   position: absolute; top: calc(100% + 14px); left: 50%; z-index: 60; translate: -50% 0;
   width: 320px; max-width: calc(100vw - 32px);
   list-style: none; margin: 0; padding: 8px; display: grid; gap: 4px;
-  background: var(--panel); border: 1px solid var(--line-strong); border-radius: 16px;
+  background: var(--panel); border: 1px solid var(--line-strong); border-radius: 10px;
   box-shadow: 0 28px 56px -22px rgb(0 0 0 / 0.95);
 }
 .menu-list::before { /* little notch pointing at the button */
@@ -232,8 +236,8 @@ html:not(.js) .needs-js { display: none !important; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 0 20px;
-  font-family: var(--display); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.05em;
-  text-transform: uppercase; text-decoration: none; border-radius: 10px; border: 0; cursor: pointer;
+  font-family: var(--display); font-weight: 600; font-size: 1.15rem; letter-spacing: 0.02em;
+  text-decoration: none; border-radius: 4px; border: 0; cursor: pointer;
   transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease, background-color 120ms ease;
 }
 /* primary = the page accent (logo blue on studio pages, the game's color on game pages) */
@@ -301,25 +305,111 @@ html:not(.js) .needs-js { display: none !important; }
   .flagship-copy h1 { font-size: clamp(2.6rem, 11vw, 3.6rem); }
 }
 
+/* ---------- Home: a cut through the valley ----------
+   Sky, then the real hillside capture at full width, then the ground under it.
+   --dusk and --earth are the capture's own top and bottom rows (flat for its
+   top 14% and bottom 18%), so the screenshot joins the page with no seam and
+   no scrim. Below that, the studio half (.orbit) is back on space black. */
+.home { background: var(--dusk); }
+.valley { padding-block: clamp(20px, 3.5vw, 48px) 0; color: var(--cream); }
+.valley-copy { position: relative; z-index: 1; display: grid; gap: 10px; justify-items: start; }
+.valley h1 { font-size: clamp(3.3rem, 9.4vw, 8.5rem); line-height: 0.9; letter-spacing: 0.02em; color: var(--cream); margin-top: 8px; }
+.valley-cols { width: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px clamp(24px, 5vw, 72px); margin-top: 14px; }
+.valley .tagline { color: var(--ember-hi); font-size: clamp(1.7rem, 1.6vw + 1.15rem, 2.6rem); line-height: 1.05; }
+.valley .lede { color: var(--cream); max-width: 54ch; }
+.valley .small { color: var(--cream-dim); }
+.valley .stack { gap: 16px; }
+/* Pull the capture up under the copy: its flat sky disappears into the page's,
+   and the hills rise behind the lede so the family stones sit above the fold */
+.valley-art { margin-top: -15vw; }
+.valley-art img { width: 100%; aspect-ratio: 16 / 7.6; object-fit: cover; object-position: 50% 0; image-rendering: pixelated; }
+/* Short laptop screens: a smaller title and more land behind the copy keep the stones in view */
+@media (min-width: 861px) and (max-height: 820px) {
+  .valley { padding-top: 12px; }
+  .valley h1 { font-size: clamp(3.3rem, min(9.4vw, 15vh), 8.5rem); }
+  .valley-cols { margin-top: 4px; }
+  .valley .stack { gap: 10px; }
+  .valley-art { margin-top: -21vw; }
+}
+@media (max-width: 860px) {
+  .valley-cols { grid-template-columns: 1fr; margin-top: 6px; }
+  .valley-art { margin-top: -20px; }
+  .valley-art img { aspect-ratio: 4 / 3; object-position: 56% 0; }
+}
+@media (max-width: 560px) { .valley-art img { aspect-ratio: 1; object-position: 54% 0; } }
+
+/* Under the hill: the v3.0 news beside a real death stone */
+.earth { background: var(--earth); color: var(--cream); padding-block: clamp(8px, 2vw, 24px) clamp(64px, 9vw, 120px); }
+.earth h2, .earth b { color: var(--cream); }
+.earth .ticks { color: var(--cream-dim); }
+.earth-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(32px, 6vw, 88px); align-items: center; }
+.earth-grid > * { min-width: 0; }
+.stone { order: -1; margin: 0; aspect-ratio: 3 / 4; overflow: hidden; background: #0c0907; border-radius: 4px; }
+.stone img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 860px) {
+  .earth-grid { grid-template-columns: 1fr; }
+  .stone { order: 0; aspect-ratio: 1; width: 100%; max-width: 520px; }  /* after the news, not straight under the hero art */
+}
+
+/* A plain underlined action beside a button */
+.text-link {
+  display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: inherit;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 75%, transparent);
+}
+.text-link:hover { color: inherit; text-decoration-color: currentColor; }
+
+/* The studio half: one run of sections on space black, without doubled gaps between them */
+.orbit { background: var(--ground); }
+.orbit > section + section { padding-top: 0; }
+
+/* Keep playing: a game-select list. Point at a row (or tab to it) and the
+   pixel cursor steps in and Larry starts floating. The whole row is the
+   game's main link; extra links sit on top of it. */
+.lineup { border-top: 1px solid var(--line); }
+.lineup .game-card {
+  display: grid; grid-template-columns: 12px 184px minmax(0, 1fr) auto; align-items: center; gap: 10px 24px;
+  padding: 18px 0; border-bottom: 1px solid var(--line);
+}
+.lineup .game-card::before {
+  content: ""; width: 12px; height: 21px; background: var(--accent);
+  clip-path: polygon(0 0, 25% 0, 25% 14.29%, 50% 14.29%, 50% 28.57%, 75% 28.57%, 75% 42.86%, 100% 42.86%, 100% 57.14%, 75% 57.14%, 75% 71.43%, 50% 71.43%, 50% 85.71%, 25% 85.71%, 25% 100%, 0 100%);
+  opacity: 0; translate: -8px 0; transition: opacity 120ms ease, translate 160ms steps(2, end);
+}
+.lineup .game-card:hover::before, .lineup .game-card:focus-within::before { opacity: 1; translate: 0 0; }
+.lineup .frame { border-radius: 4px; }
+.lineup .frame .fallback { font-size: 0.95rem; padding: 8px; }
+.lineup .body { display: grid; gap: 4px; }
+.lineup h3 { font-size: clamp(1.45rem, 0.9vw + 1.15rem, 1.9rem); }
+.lineup h3 a { color: var(--bone); text-decoration: none; }
+.lineup h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.lineup .game-card:hover h3 a, .lineup .game-card:focus-within h3 a { color: color-mix(in srgb, var(--accent) 70%, #fff); }
+.lineup p { color: var(--dust); max-width: 60ch; }
+.lineup .status { color: color-mix(in srgb, var(--accent) 70%, #fff); font-weight: 700; }
+.lineup .links { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: end; gap: 4px 20px; font-weight: 700; }
+.lineup .links a { text-decoration: none; }
+.lineup .links a:hover { text-decoration: underline; }
+.lineup .levitate { animation-play-state: paused; }
+.lineup .game-card:hover .levitate, .lineup .game-card:focus-within .levitate { animation-play-state: running; }
+@media (max-width: 700px) {
+  .lineup .game-card { grid-template-columns: 108px minmax(0, 1fr); align-items: start; gap: 6px 16px; }
+  .lineup .game-card::before { display: none; }
+  .lineup .frame { grid-row: span 2; }
+  .lineup .frame .fallback { font-size: 0.7rem; padding: 4px; }
+  .lineup .links { grid-column: 2; justify-content: start; }
+}
+
+/* Work with us, plainly: the address is the button */
+.contact-plain { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(32px, 6vw, 88px); align-items: start; }
+.contact-plain > * { min-width: 0; }
+@media (max-width: 760px) { .contact-plain { grid-template-columns: 1fr; } }
+.topic-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 700; }
+
 /* ---------- All games page: one row per game ---------- */
 .game-entry .frame { border: 1px solid var(--line-strong); box-shadow: 0 22px 48px -22px rgb(0 0 0 / 0.8); }
 .game-entry h2 { font-size: clamp(1.9rem, 2.4vw + 1.1rem, 2.8rem); }
 
-/* ---------- What's new / what's next (Hungerhold versions) ---------- */
-.versions { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; }
-@media (max-width: 900px) { .versions { grid-template-columns: 1fr; } }
-.version {
-  position: relative; display: grid; gap: 18px; align-content: start; overflow: hidden;
-  padding: clamp(20px, 3vw, 32px); border-radius: 20px; border: 1px solid var(--line);
-  background: radial-gradient(80% 60% at 100% 0%, color-mix(in srgb, var(--v, var(--accent)) 18%, transparent), transparent 70%), var(--panel);
-}
-.version.now { --v: var(--ember); border-color: color-mix(in srgb, var(--ember) 35%, var(--line)); }
-.version.next { --v: var(--sky-hi); border: 1px dashed var(--line-strong); background: radial-gradient(80% 60% at 100% 0%, rgb(63 169 230 / 0.12), transparent 70%), var(--ground-2); }
-.version h3 { font-size: clamp(1.4rem, 1vw + 1.1rem, 1.75rem); line-height: 1.15; }
-.version h3 small { display: block; font-family: var(--body); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--v); margin-bottom: 6px; }
-.version .frame { border: 1px solid var(--line-strong); }
-.version .quote { font-family: var(--display); font-size: 1.15rem; color: var(--bone); border-left: 3px solid var(--v); padding-left: 14px; }
-/* A list with little pixel bullets in the panel's color */
+/* ---------- Lists with little pixel bullets (in --v, or the page accent) ---------- */
 .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; color: var(--dust); max-width: 68ch; }
 .ticks li { position: relative; padding-left: 24px; }
 .ticks li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 8px; height: 8px; border-radius: 2px; background: var(--v, var(--accent)); box-shadow: 0 0 8px var(--v, var(--accent)); }
@@ -328,7 +418,7 @@ html:not(.js) .needs-js { display: none !important; }
 /* ---------- Contact ---------- */
 .contact-band {
   display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 48px; align-items: center;
-  padding: clamp(22px, 4vw, 44px); border-radius: 22px; border: 1px solid var(--line);
+  padding: clamp(22px, 4vw, 44px); border-radius: 10px; border: 1px solid var(--line);
   background: radial-gradient(70% 120% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--panel);
 }
 .contact-cta { justify-items: start; }
@@ -432,35 +522,19 @@ a.frame { display: block; }
   padding: 24px; display: grid; gap: 10px; align-content: start;
 }
 .card h2 { font-size: 1.35rem; letter-spacing: 0.02em; }
-.game-card {
-  background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
-  overflow: hidden; display: grid; grid-template-rows: auto 1fr;
-  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 160ms ease, box-shadow 160ms ease;
-}
-.game-card:hover { transform: translateY(-5px); border-color: var(--line-strong); box-shadow: 0 22px 40px -22px rgb(0 0 0 / 0.9), 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); }
-.game-card .frame > img { transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1); }
-.game-card:hover .frame > img { transform: scale(1.04); }
-.game-card:hover .frame > img.sprite { transform: none; }
-.game-card .frame { border-radius: 0; border-bottom: 1px solid var(--line); }
-.game-card .body { padding: 18px 20px 20px; display: grid; gap: 10px; align-content: start; }
-.game-card h3 { font-size: 1.25rem; }
-.game-card .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 4px; font-weight: 700; }
-.game-card .links a { text-decoration: none; }
-.game-card .links a:hover { text-decoration: underline; }
-.game-card .frame-link { display: block; }
-.game-card .frame-link:hover img { filter: brightness(1.08); }
+.game-card { position: relative; }  /* rows of .lineup, see "Home" below */
 
 .badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .badge {
   display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 999px;
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.01em;
   color: var(--dust); background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 .badge.dev { color: var(--ember-hi); box-shadow: inset 0 0 0 1px rgb(239 138 63 / 0.5); }
 .badge.live { color: var(--leaf); box-shadow: inset 0 0 0 1px rgb(147 187 96 / 0.5); }
 .badge.classic { color: var(--sun); box-shadow: inset 0 0 0 1px rgb(244 203 77 / 0.45); }
 .badge.soon { color: var(--water); box-shadow: inset 0 0 0 1px rgb(108 178 220 / 0.5); }
-.badge.lg { padding: 6px 14px; font-size: 0.8rem; background: rgb(14 17 22 / 0.7); backdrop-filter: blur(6px); }
+.badge.lg { padding: 6px 14px; font-size: 0.9rem; background: rgb(14 17 22 / 0.7); backdrop-filter: blur(6px); }
 /* A pulsing "live" light */
 .badge.live.lg::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 0 0 rgb(147 187 96 / 0.6); }
 @media (prefers-reduced-motion: no-preference) {
@@ -515,7 +589,7 @@ a.frame { display: block; }
 }
 .video .play::before { content: ""; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent var(--on-accent); margin-left: 4px; }
 .video iframe, .video video { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; background: #000; }
-.video.trailer { border-radius: 20px; box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.95), 0 0 0 1px var(--line-strong); }
+.video.trailer { border-radius: var(--radius); box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.95), 0 0 0 1px var(--line-strong); }
 /* Play button sits in the poster's empty bottom-left corner so it never covers the text */
 .video.trailer .play { inset: auto auto clamp(12px, 3vw, 28px) clamp(12px, 3vw, 28px); width: clamp(60px, 9vw, 88px); height: clamp(44px, 6.4vw, 62px); }
 .video.trailer > img { opacity: 0.92; }
@@ -547,7 +621,7 @@ a.trio:hover { color: var(--bone); }
 /* ---------- Press kit ---------- */
 .theme-sky { --accent: var(--sky-hi); }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; margin: 0; }
-.facts dt { color: var(--dim); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px; }
+.facts dt { color: var(--dim); font-weight: 700; font-size: 0.95rem; }
 .facts dd { margin: 0; }
 @media (max-width: 560px) { .facts { grid-template-columns: 1fr; gap: 2px; } .facts dd { margin-bottom: 12px; } }
 .asset .preview { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 8px; background: #111; padding: 16px; }
@@ -592,7 +666,7 @@ a.trio:hover { color: var(--bone); }
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding-block: 40px 44px; color: var(--dust); font-size: 0.95rem; background: var(--ground-2); }
 .site-footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; }
-.site-footer h2 { font-size: 0.8rem; font-family: var(--body); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+.site-footer h2 { font-size: 0.95rem; font-family: var(--body); font-weight: 700; color: var(--bone); margin-bottom: 10px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .site-footer a { color: var(--dust); text-decoration: none; }
 .site-footer a:hover { color: var(--bone); text-decoration: underline; }

@@ -60,6 +60,7 @@ Empty means off, and only biosicstudios.com is counted (local previews never are
 - **Colors:** space black (`#0E1116`) with logo blue (`#0084C4` / `#3FA9E6`) for the studio. The home hero adds Hungerhold's dusk (`#694448`) and earth (`#221b17`), sampled from the hillside capture, with cream text (`#F3E7D7`).
 - **House style:** labels and buttons in sentence case (no all-caps eyebrows), no arrows on links, small corners (4 to 10px).
 - **Game accents:** each page sets `--accent` (Hungerhold `var(--ember)`, Levitating Larry `theme-sun`), and links, buttons and highlights follow it.
+- **Hungerhold page theme:** `<body class="theme-valley">` swaps the space-black surfaces for the ground under the game's valley, all sampled from real captures: soil `#2f2120` under the hero picture (the camp-dog capture's own bottom rows), earth `#221b17`, deeper earth `#1a1411` for alternate sections and the footer. The hero sets the tagline on the black strip (`#0b0907`) the game's title screen uses, and "About the goat" is drawn as the game's own speech box.
 - **Fonts:** Pixelify Sans for headings and buttons, Atkinson Hyperlegible Next for everything else.
 - **Levitating Larry:** `site/levitating-larry/img/larry.png` is a tiny 22×29 sprite. Show it with the `.sprite` class (inside a `.frame.space-frame.warm`) so it scales up pixel-sharp.
 - **Studio trailer:** `site/assets/video/` (MP4 + poster). It plays on the home page (`#trailer`, click to load) and is downloadable from the press kit.

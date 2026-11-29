@@ -101,7 +101,7 @@ strong, b { font-weight: 700; color: var(--bone); }
 .stack { display: grid; gap: 18px; align-content: start; }
 .stack-lg { display: grid; gap: 32px; align-content: start; }
 section { padding-block: clamp(56px, 8vw, 104px); }
-.band { background: linear-gradient(180deg, var(--ground-2), var(--ground) 85%); border-top: 1px solid var(--line); }
+.band { background: var(--ground-2); border-top: 1px solid var(--line); }
 .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
 .grid.games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
@@ -261,7 +261,7 @@ html:not(.js) .needs-js { display: none !important; }
 }
 .hero h1 .accent { color: var(--accent); }
 /* Faint starfield behind every hero, a nod to the astronaut. */
-.hero::after, .flagship::after {
+.hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.55;
   background-image:
     radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
@@ -274,36 +274,66 @@ html:not(.js) .needs-js { display: none !important; }
     radial-gradient(1px 1px at 6% 88%, #fff 50%, transparent 51%);
 }
 
-/* ---------- Flagship hero (home + Hungerhold) ----------
-   Big game art on the right that fades into space on the left, copy on top. */
-.flagship {
-  position: relative; isolation: isolate; overflow: hidden;
-  margin-top: calc(-1 * var(--header-h)); padding-block: calc(var(--header-h) + clamp(40px, 6vw, 88px)) clamp(48px, 7vw, 96px);
-  min-height: min(86vh, 760px); display: grid; align-items: center;
+/* ---------- Hungerhold's page: the valley theme ----------
+   One class on <body> (class="theme-valley") remaps the shared tokens to the
+   ground under Hungerhold's valley, all sampled from real captures, so the
+   header, footer and every shared piece turn warm there with no new markup.
+   The page goes down through strata: soil (hero) > earth > deeper earth. */
+.theme-valley {
+  --soil: #2f2120;      /* bottom rows of 07-the-camp-dog, under the hero picture */
+  --ground: var(--earth);
+  --ground-2: #1a1411;  /* deeper earth: alternate sections and the footer */
+  --panel: #2b221d;
+  --panel-2: #362b24;
+  --line: #3e3029;
+  --line-strong: #5a483b;
+  --bone: var(--cream);
+  --dust: var(--cream-dim);
+  --dim: #ad9c86;       /* 6.4:1 on --earth */
 }
-.flagship::after { z-index: -2; opacity: 0.5; }
-.flagship-art { position: absolute; inset: 0 0 0 26%; z-index: -1; }
-.flagship-art img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 40% 55%); }
-.flagship-art::after {
-  content: ""; position: absolute; inset: 0;
-  background:
-    linear-gradient(90deg, var(--ground) 0%, rgb(14 17 22 / 0.86) 16%, rgb(14 17 22 / 0.35) 42%, transparent 64%),
-    linear-gradient(0deg, var(--ground) 0%, transparent 26%),
-    linear-gradient(180deg, rgb(14 17 22 / 0.7) 0%, transparent 24%);
-}
-.flagship > .wrap { width: 100%; }
-.flagship-copy { max-width: 600px; }
-.flagship-copy h1 { font-size: clamp(3rem, 6vw + 1rem, 5.6rem); text-shadow: 0 4px 0 rgb(0 0 0 / 0.35), 0 0 40px rgb(0 0 0 / 0.6); }
-.flagship-copy .lede { color: #c9d0d8; text-shadow: 0 1px 12px rgb(0 0 0 / 0.8); }
-.flagship-copy .tagline { text-shadow: 0 2px 18px rgb(0 0 0 / 0.75); }
-/* Phones and tablets: the art becomes a banner on top, the copy overlaps its faded bottom */
+.theme-valley .site-header .bar { background: rgb(26 20 17 / 0.82); }
+
+/* ---------- Hungerhold hero (.flagship) ----------
+   The family alive at the fire, full width with no scrim, and the title in the
+   soil beneath them, centered like the game's own title screen. The page's
+   ground under the picture is the picture's own soil, so the dirt runs on. */
+.flagship { margin-top: calc(-1 * var(--header-h)); padding: 0 0 clamp(48px, 7vw, 88px); background: var(--soil); }
+/* The picture gives up height on short screens so Play free stays above the fold;
+   the crop keeps the fire (about 60% down the capture) in view at any height. */
+.flagship-art img { width: 100%; height: max(300px, min(40vw, 100vh - 360px)); object-fit: cover; object-position: 50% 66%; image-rendering: pixelated; }
+.flagship-copy { position: relative; z-index: 1; margin-top: -3.5vw; display: grid; justify-items: center; gap: 14px; text-align: center; }
+.flagship-copy h1 { font-size: clamp(3.2rem, 8vw, 7.25rem); line-height: 0.9; letter-spacing: 0.02em; color: var(--cream); margin-top: 6px; }
+/* The tagline on the black strip the game's title screen puts it on */
+.flagship .tagline { line-height: 1.5; }
+.flagship .tagline span { padding: 0.08em 0.45em 0.14em; background: #0b0907; color: var(--ember); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.flagship .lede { max-width: 46ch; color: var(--cream); }
+.flagship .btns { justify-content: center; margin-top: 6px; }
 @media (max-width: 860px) {
-  .flagship { display: block; min-height: 0; margin-top: 0; padding-top: 0; }
-  .flagship-art { position: relative; inset: auto; aspect-ratio: 16 / 10; max-height: 62vh; width: 100%; }
-  .flagship-art::after { background: linear-gradient(0deg, var(--ground) 0%, transparent 46%), linear-gradient(180deg, rgb(14 17 22 / 0.5) 0%, transparent 22%); }
-  .flagship > .wrap { position: relative; margin-top: -64px; }
-  .flagship-copy h1 { font-size: clamp(2.6rem, 11vw, 3.6rem); }
+  .flagship { margin-top: 0; }
+  .flagship-art img { height: auto; aspect-ratio: 4 / 3; object-position: 50% 62%; }
+  .flagship-copy { margin-top: -18px; }
 }
+@media (max-width: 560px) { .flagship-art img { aspect-ratio: 1; } }
+
+/* A block under a rule: groups a heading and its list without a box */
+.ruled { display: grid; gap: 12px; align-content: start; padding-top: 16px; border-top: 2px solid var(--line-strong); }
+.ruled h3 { font-size: 1.35rem; }
+
+/* The game's own speech box (sampled from 05-goat-eats-the-lean-to). Used once: About the goat. */
+.speech { max-width: 640px; display: grid; gap: 6px; padding: 16px 20px; background: #251f1c; border: 2px solid #7a6a58; color: #efe4d0; }
+.speech h3 { font-size: 1.2rem; color: #efe4d0; }
+.speech p { font-family: var(--display); font-size: 1.15rem; line-height: 1.35; }
+
+/* Controls as keycaps */
+.keys { display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: 10px 20px; margin: 0; }
+.keys dt { color: var(--dust); font-size: 0.95rem; }
+.keys dd { margin: 0; }
+kbd {
+  display: inline-grid; place-items: center; min-width: 2em; min-height: 2em; padding: 0 0.45em;
+  font-family: var(--body); font-weight: 700; font-size: 0.85rem; line-height: 1; color: var(--bone);
+  background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: 3px; box-shadow: 0 2px 0 var(--line-strong);
+}
+.split.play { align-items: start; }
 
 /* ---------- Home: a cut through the valley ----------
    Sky, then the real hillside capture at full width, then the ground under it.
@@ -553,9 +583,6 @@ a.frame { display: block; }
 .gallery a:hover img, .gallery a:focus-visible img { transform: scale(1.03); }
 .gallery figcaption { font-size: 0.9rem; color: var(--dust); }
 .divider { border: 0; border-top: 1px dashed var(--line-strong); margin: 0; }
-.callout {
-  border-left: 3px solid var(--accent); background: var(--panel); padding: 16px 20px; border-radius: 0 var(--radius) var(--radius) 0;
-}
 
 /* Fine print that folds away (trailer credits) */
 .fineprint { color: var(--dust); font-size: 0.9rem; }
@@ -563,9 +590,6 @@ a.frame { display: block; }
 .fineprint > summary:hover { color: var(--bone); }
 .fineprint[open] > summary { margin-bottom: 10px; }
 .fineprint .list { font-size: 0.9rem; }
-/* A boxed aside with a bit of personality (About the goat) */
-.callout.goat { display: grid; gap: 6px; max-width: 760px; padding: 18px 22px; background: radial-gradient(80% 140% at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%), var(--panel); }
-.callout.goat p { color: var(--dust); }
 
 /* ---------- Timeline (series pages) ---------- */
 .timeline { display: grid; gap: 16px; counter-reset: step; }

@@ -18,6 +18,8 @@
   (`site/assets/site.js`). Reuse existing tokens and classes before adding new ones.
 - Every page sets `--accent` (default logo blue; Hungerhold
   `style="--accent: var(--ember)"`, Larry `class="theme-sun"`).
+  Hungerhold's page also has `class="theme-valley"` on `<body>`: it remaps the
+  shared tokens to warm earth tones sampled from the game (see `site.css`).
 - Header and footer are duplicated in every page and in
   `tools/game-page.template.html`; the checker fails if they drift.
 - The header's "Levitating Larry" dropdown is a `<details class="menu">`

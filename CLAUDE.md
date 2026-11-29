@@ -27,8 +27,9 @@
 - The header's "Levitating Larry" dropdown is a `<details class="menu">`
   (Levitating Larry, Levitating Larry Encore). It works without JS.
 - New game: `node tools/new-game.mjs …` (see README). It relies on the
-  `games:cards:end`, `games:list:end` (on `/games/`) and `footer:games:end`
-  comment markers; keep them.
+  `games:cards:end`, `games:table:end` and `games:list:end` (on `/games/`) and
+  `footer:games:end` comment markers; keep them. On `/games/` each game's band
+  takes its page's theme (`theme-valley`, `theme-stage`, `theme-leaf` for 420).
 - Hungerhold copy leads with "Every life teaches the next." and calls the
   genre a kinlike / hand-me-down survival. It describes only what the live
   build does, with no dates for future things. Say "make"/"know-how" and
@@ -49,7 +50,8 @@
   (`playtest` is now "Hungerhold feedback"; the key stays so old links work).
 - Home hero (`.valley`): `--dusk` and `--earth` are the hillside capture's own
   top and bottom rows, so the screenshot joins the page with no seam and no
-  scrim. If that picture changes, re-sample both. Keep labels in sentence case
-  and links without arrows.
+  scrim. If that picture changes, re-sample both.
+- Type: caps only for game logotypes (HUNGERHOLD, ENCORE); everything else in
+  sentence case, no labels above headings, no arrows on links, no cards.
 - Before pushing: `node tools/check-site.mjs`, and preview at desktop and
   ~390px width with no horizontal scroll. Merging to `main` deploys.

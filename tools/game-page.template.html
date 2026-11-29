@@ -60,18 +60,18 @@
 </header>
 
 <main id="main">
-  <!-- HERO: name, pitch, main buttons, cover art -->
-  <section class="hero">
+  <!-- HERO: the game's name (caps: it's the logotype), its hook, the main button, and a real capture.
+       No label above the title; say status in the hook or the button ("Play free", "Wishlist"). -->
+  <section class="hero" aria-labelledby="game-h">
     <div class="wrap split">
       <div class="stack-lg">
         <div class="stack">
-          <span class="eyebrow">{{EYEBROW e.g. "Coming 2027" or "A Biosic Studios game"}}</span>
-          <h1>{{GAME_NAME_IN_CAPS}}</h1>
+          <h1 id="game-h">{{GAME_NAME_IN_CAPS}}</h1>
           <p class="lede">{{ONE_LINE_HOOK}}</p>
         </div>
         <div class="btns">
-          <a class="btn accent" href="{{MAIN_LINK e.g. store page or /slug/play/}}">{{MAIN_BUTTON e.g. Play now / Wishlist}}</a>
-          <a class="btn ghost" href="#about">What is it?</a>
+          <a class="btn accent" href="{{MAIN_LINK e.g. store page or /slug/play/}}">{{MAIN_BUTTON e.g. Play free / Wishlist}}</a>
+          <a class="text-link" href="#about">What is it?</a>
         </div>
       </div>
       <div class="frame shot pixel">
@@ -81,7 +81,7 @@
     </div>
   </section>
 
-  <!-- ABOUT: three selling points -->
+  <!-- ABOUT: a short paragraph, then three things worth knowing (lists under a rule, not cards) -->
   <section class="band" id="about" aria-labelledby="about-h">
     <div class="wrap stack-lg">
       <div class="stack">
@@ -89,9 +89,9 @@
         <p>{{SHORT_PARAGRAPH}}</p>
       </div>
       <div class="grid3">
-        <div class="card"><h3>{{POINT_1}}</h3><p class="muted">{{POINT_1_TEXT}}</p></div>
-        <div class="card"><h3>{{POINT_2}}</h3><p class="muted">{{POINT_2_TEXT}}</p></div>
-        <div class="card"><h3>{{POINT_3}}</h3><p class="muted">{{POINT_3_TEXT}}</p></div>
+        <div class="ruled"><h3>{{POINT_1}}</h3><p class="muted">{{POINT_1_TEXT}}</p></div>
+        <div class="ruled"><h3>{{POINT_2}}</h3><p class="muted">{{POINT_2_TEXT}}</p></div>
+        <div class="ruled"><h3>{{POINT_3}}</h3><p class="muted">{{POINT_3_TEXT}}</p></div>
       </div>
     </div>
   </section>
@@ -99,7 +99,7 @@
   <!-- OPTIONAL TRAILER: click-to-play YouTube. Replace VIDEO_ID (the part after watch?v=). -->
   <section id="trailer" aria-labelledby="trailer-h">
     <div class="wrap stack-lg">
-      <h2 id="trailer-h">TRAILER</h2>
+      <h2 id="trailer-h">Watch the trailer</h2>
       <a class="video shot" href="https://www.youtube.com/watch?v={{VIDEO_ID}}" data-yt="{{VIDEO_ID}}" aria-label="Play the {{GAME_NAME}} trailer" rel="noopener">
         <span class="fallback" aria-hidden="true">{{GAME_NAME_IN_CAPS}}</span>
         <img src="https://i.ytimg.com/vi/{{VIDEO_ID}}/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="{{GAME_NAME}} trailer thumbnail">
@@ -113,6 +113,7 @@
   <div class="wrap">
     <div class="about stack">
       <a class="brand" href="/"><img src="/assets/brand/astronaut-80.webp" alt="" width="62" height="80">BIOSIC <span>STUDIOS</span></a>
+      <p class="sign-off">Thanks for floating by.</p>
       <p>Game development. App design. Endless fun.</p>
       <div class="copy-row"><a href="mailto:partners@biosicstudios.com">partners@biosicstudios.com</a><button class="copy needs-js" type="button" data-copy="partners@biosicstudios.com">Copy</button></div>
     </div>
@@ -143,7 +144,7 @@
         <li><a href="https://twitter.com/biosicstudios" rel="noopener">X / Twitter</a></li>
       </ul>
     </div>
-    <p class="legal">© 2026 Biosic Studios · Thanks for floating by ✦ · <a href="/privacy/">Privacy</a></p>
+    <p class="legal"><span>© 2026 Biosic Studios</span> <a href="/privacy/">Privacy</a></p>
   </div>
 </footer>
 </body>

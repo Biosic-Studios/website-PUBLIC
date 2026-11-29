@@ -51,7 +51,7 @@
   --cream-dim: #d6c8b5;  /* 5.1:1 on --dusk, 10.3:1 on --earth */
 
   /* The page accent. Studio pages use logo blue; game pages override it
-     (style="--accent: var(--ember)"). Links, eyebrows, focus rings, primary
+     (style="--accent: var(--ember)"). Links, status lines, primary
      buttons and glows all follow it. */
   --accent: var(--sky-hi);
   --on-accent: #0b0f14;  /* dark text on any accent: ≥ 7:1 */
@@ -90,7 +90,7 @@ a:hover { color: color-mix(in srgb, var(--accent) 35%, #fff); }
 ::selection { background: var(--accent); color: var(--on-accent); }
 
 h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; color: var(--bone); }
-h1 { font-size: clamp(2.6rem, 5vw + 1.25rem, 4.75rem); font-weight: 700; letter-spacing: 0.04em; }
+h1 { font-size: clamp(2.6rem, 5vw + 1.25rem, 4.75rem); font-weight: 700; letter-spacing: 0.02em; }
 h2 { font-size: clamp(1.7rem, 2vw + 1.1rem, 2.4rem); font-weight: 600; letter-spacing: 0.02em; }
 h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: 0.02em; }
 p { margin: 0; max-width: 68ch; text-wrap: pretty; }
@@ -112,15 +112,13 @@ section { padding-block: clamp(56px, 8vw, 104px); }
   .split { grid-template-columns: 1fr; }
   .grid3 { grid-template-columns: 1fr; }
 }
-/* Section heading: eyebrow + title on the left, an optional link on the right */
+/* Section heading: title (and a line under it) on the left, an optional link on the right */
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
 .section-head > .stack { gap: 12px; }
 .section-head > a { font-weight: 700; text-decoration: none; }
 .section-head > a:hover { text-decoration: underline; }
 
 /* ---------- Type helpers ---------- */
-.eyebrow { font-family: var(--body); font-weight: 700; font-size: 0.95rem; color: var(--accent); }
-.eyebrow.sky { color: var(--sky-hi); }
 .lede { font-size: clamp(1.1rem, 0.6vw + 1rem, 1.3rem); color: var(--dust); line-height: 1.55; }
 /* The big line under a game's name ("Every life teaches the next.") */
 .tagline { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 1.6vw + 1.1rem, 2.3rem); line-height: 1.15; letter-spacing: 0.01em; color: var(--accent); text-wrap: balance; }
@@ -253,13 +251,6 @@ html:not(.js) .needs-js { display: none !important; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; padding-block: clamp(56px, 9vw, 112px); }
-.hero::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
-  background:
-    radial-gradient(60% 70% at 85% 10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
-    radial-gradient(40% 50% at 5% 100%, rgb(0 132 196 / 0.08), transparent 70%);
-}
-.hero h1 .accent { color: var(--accent); }
 /* Faint starfield behind every hero, a nod to the astronaut. */
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.55;
@@ -447,6 +438,52 @@ kbd {
   .stage .larry-big { --px: 6; }
 }
 
+/* ---------- Studio pages: press, contact, privacy, 404 ----------
+   The studio's own world: space black and logo blue, no cards. Each page is
+   laid out for its one job. */
+
+/* Press kit: a document, with downloads listed by format and size */
+.press-hero { align-items: center; }
+.press-logo { width: 100%; max-width: 520px; justify-self: end; }
+.downloads { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.downloads li { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; align-items: center; gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.dl-thumb { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: #0b0d12; }
+.dl-thumb > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dl-thumb.logo > img, .dl-thumb.fit > img { object-fit: contain; padding: 10px; }
+.dl-thumb.fit { background: var(--fit-bg, #0b0d12); }
+.dl-thumb.pixel > img { image-rendering: pixelated; }
+.dl-thumb.space > img { position: static; width: auto; height: 82%; object-fit: contain; image-rendering: pixelated; }
+.dl-info { display: grid; gap: 2px; }
+.dl-info h3 { font-size: 1.2rem; }
+.dl-info p { color: var(--dust); font-size: 0.95rem; }
+.dl-get { font-weight: 700; white-space: nowrap; }
+@media (max-width: 640px) {
+  .downloads li { grid-template-columns: 112px minmax(0, 1fr); align-items: start; }
+  .dl-get { grid-column: 2; white-space: normal; }
+  .press-logo { justify-self: start; max-width: 360px; }
+}
+
+/* Contact: pick a topic on the left, write it on the right */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(32px, 6vw, 88px); align-items: start; }
+html:not(.js) .contact-grid { grid-template-columns: minmax(0, 1fr); }
+.topics { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.topics li { display: grid; gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 16px); }
+.topics .for { font-size: 0.9rem; color: var(--dim); }
+.topics h3 { font-size: 1.3rem; }
+.topics .links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 4px; font-weight: 700; }
+.compose { position: sticky; top: calc(var(--header-h) + 16px); display: grid; gap: 18px; }
+.composer { display: grid; gap: 16px; padding: clamp(18px, 3vw, 28px); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+@media (max-width: 860px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .compose { position: static; }
+}
+
+/* Privacy: a short letter, one readable column */
+.letter { display: grid; gap: 14px; max-width: 68ch; }
+.letter h2 { margin-top: 28px; font-size: clamp(1.4rem, 1vw + 1.1rem, 1.75rem); }
+.letter h2:first-child { margin-top: 0; }
+.letter p { color: var(--dust); }
+
 /* ---------- Home: a cut through the valley ----------
    Sky, then the real hillside capture at full width, then the ground under it.
    --dusk and --earth are the capture's own top and bottom rows (flat for its
@@ -547,9 +584,64 @@ kbd {
 @media (max-width: 760px) { .contact-plain { grid-template-columns: 1fr; } }
 .topic-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 700; }
 
-/* ---------- All games page: one row per game ---------- */
-.game-entry .frame { border: 1px solid var(--line-strong); box-shadow: 0 22px 48px -22px rgb(0 0 0 / 0.8); }
-.game-entry h2 { font-size: clamp(1.9rem, 2.4vw + 1.1rem, 2.8rem); }
+/* ---------- All games (/games/): a walk through each game's world ----------
+   Each game is a full-width band in its own page's colors (theme-valley,
+   space, theme-stage, theme-leaf on the <section>), with the same layout in
+   every band so the games compare easily. A plain table on top has the facts. */
+.roster { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+.roster thead th { padding: 0 20px 10px 0; text-align: left; font-weight: 700; color: var(--dim); border-bottom: 1px solid var(--line-strong); }
+.roster tbody th, .roster td { padding: 14px 20px 14px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.roster td { color: var(--dust); }
+.roster tbody th { font-weight: 400; white-space: nowrap; }
+.roster tbody th a { font-family: var(--display); font-weight: 600; font-size: 1.25rem; color: color-mix(in srgb, var(--accent) 70%, #fff); text-decoration: none; }
+.roster tbody th a:hover { text-decoration: underline; }
+.roster td:last-child { white-space: nowrap; }
+@media (max-width: 760px) {
+  .roster thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .roster, .roster tbody, .roster tr, .roster tbody th, .roster td { display: block; }
+  .roster tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .roster tbody th, .roster td { padding: 0; border: 0; white-space: normal; }
+  .roster td:last-child { white-space: normal; }
+  .roster td[data-label] { font-size: 0.9rem; margin-top: 4px; }
+  .roster td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; color: var(--dim); }
+}
+
+.world { background: var(--ground); color: var(--bone); }
+.world.theme-stage { background: var(--curtain); }
+.world.deep { background: var(--ground-2); border-top: 1px solid var(--line); }
+.world-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 88px); align-items: center; }
+.world-copy { display: grid; gap: 16px; align-content: start; }
+.world h2 { font-size: clamp(1.9rem, 2.4vw + 1.1rem, 2.8rem); }
+.world .status { color: color-mix(in srgb, var(--accent) 70%, #fff); font-weight: 700; }
+.world-art { display: block; border-radius: 6px; }
+.world-art.frame { border: 1px solid var(--line-strong); }
+/* Larry floats free in his band, and only bobs while you point at it */
+.world-sky, .world-spot { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; }
+.world-sky { background-image: radial-gradient(1.5px 1.5px at 30px 40px, #fff 50%, transparent 51%), radial-gradient(1px 1px at 150px 90px, #cfe8f7 50%, transparent 51%), radial-gradient(1px 1px at 90px 200px, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 200px 150px, #fff 50%, transparent 51%); background-size: 240px 240px; }
+.world .larry-big { --px: 7; position: relative; animation-play-state: paused; }
+.world:hover .larry-big, .world:focus-within .larry-big { animation-play-state: running; }
+/* Encore's band: a small spotlight and a pool of light, like its stage */
+.world-spot::before { content: ""; position: absolute; inset: 0 12%; clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); background: linear-gradient(rgb(255 236 170 / 0.05), rgb(255 236 170 / 0.22)); }
+.world-spot::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 6%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 236 170 / 0.38), transparent); }
+.world-spot .larry-big { --px: 6; }
+@media (max-width: 860px) {
+  .world-grid { grid-template-columns: 1fr; }
+  .world .larry-big { --px: 6; }
+}
+
+/* 420 games: the dark green of the 420 Tycoon cover's edge (#02201c) */
+.theme-leaf {
+  --ground: #02201c;
+  --ground-2: #011712;
+  --panel: #0a2a22;
+  --panel-2: #10352b;
+  --line: #134034;
+  --line-strong: #1d5646;
+  --dust: #b3c7bd;
+  --dim: #8fa89c;   /* 6.6:1 on --ground */
+}
+
+.follow { align-items: center; }
 
 /* ---------- Lists with little pixel bullets (in --v, or the page accent) ---------- */
 .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; color: var(--dust); max-width: 68ch; }
@@ -558,28 +650,8 @@ kbd {
 .ticks b { color: var(--bone); }
 
 /* ---------- Contact ---------- */
-.contact-band {
-  display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 48px; align-items: center;
-  padding: clamp(22px, 4vw, 44px); border-radius: 10px; border: 1px solid var(--line);
-  background: radial-gradient(70% 120% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--panel);
-}
-.contact-cta { justify-items: start; }
-@media (max-width: 760px) { .contact-band { grid-template-columns: 1fr; } }
-.topic-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip-link {
-  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px;
-  font-size: 0.9rem; font-weight: 700; text-decoration: none;
-  color: var(--bone); background: var(--panel-2); border: 1px solid var(--line-strong);
-}
-.chip-link:hover { color: var(--bone); border-color: var(--accent); }
 .email-big { font-family: var(--display); font-weight: 600; font-size: clamp(1.25rem, 2.2vw + 0.8rem, 2rem); letter-spacing: 0.02em; word-break: break-word; }
-.topic { gap: 12px; }
-.topic .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: auto; font-weight: 700; }
-.topic .links a { text-decoration: none; }
-.topic .links a:hover { text-decoration: underline; }
-.topic .for { font-size: 0.85rem; color: var(--dim); }
 .linkish { font: inherit; font-weight: 700; color: var(--bone); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
-.composer { gap: 16px; }
 .composer label { display: grid; gap: 6px; font-weight: 700; font-size: 0.9rem; color: var(--dust); }
 .composer input, .composer select, .composer textarea {
   font: inherit; font-weight: 400; font-size: 1rem; color: var(--bone);
@@ -641,7 +713,6 @@ a.frame { display: block; }
     radial-gradient(1px 1px at 86% 26%, #cfe8f7 50%, transparent 51%), radial-gradient(1px 1px at 92% 82%, #fff 50%, transparent 51%),
     radial-gradient(1px 1px at 8% 84%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 44% 88%, #cfe8f7 50%, transparent 51%);
 }
-.frame.space-frame > .astro { position: relative; z-index: 1; width: auto; height: 62%; object-fit: contain; }
 /* Warm variant + pixel sprite (Levitating Larry): the 22×29 sprite is scaled up crisp */
 .frame.space-frame.warm { background: radial-gradient(55% 75% at 50% 45%, rgb(244 203 77 / 0.16), transparent 70%), #0d1117; }
 .frame.space-frame > .sprite {
@@ -658,24 +729,14 @@ a.frame { display: block; }
 .frame.space-frame.spotlight::before { opacity: 0.45; }
 
 /* ---------- Cards ---------- */
-.card {
-  background: linear-gradient(180deg, var(--panel), color-mix(in srgb, var(--panel) 60%, var(--ground)));
-  border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 24px; display: grid; gap: 10px; align-content: start;
-}
-.card h2 { font-size: 1.35rem; letter-spacing: 0.02em; }
 .game-card { position: relative; }  /* rows of .lineup, see "Home" below */
 
-.badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .badge {
   display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 999px;
   font-size: 0.8rem; font-weight: 700; letter-spacing: 0.01em;
   color: var(--dust); background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line-strong);
 }
-.badge.dev { color: var(--ember-hi); box-shadow: inset 0 0 0 1px rgb(239 138 63 / 0.5); }
 .badge.live { color: var(--leaf); box-shadow: inset 0 0 0 1px rgb(147 187 96 / 0.5); }
-.badge.classic { color: var(--sun); box-shadow: inset 0 0 0 1px rgb(244 203 77 / 0.45); }
-.badge.soon { color: var(--water); box-shadow: inset 0 0 0 1px rgb(108 178 220 / 0.5); }
 .badge.lg { padding: 6px 14px; font-size: 0.9rem; background: rgb(14 17 22 / 0.7); backdrop-filter: blur(6px); }
 /* A pulsing "live" light */
 .badge.live.lg::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 0 0 rgb(147 187 96 / 0.6); }
@@ -694,7 +755,6 @@ a.frame { display: block; }
 .gallery img { display: block; width: 100%; height: auto; transition: transform 200ms ease; }
 .gallery a:hover img, .gallery a:focus-visible img { transform: scale(1.03); }
 .gallery figcaption { font-size: 0.9rem; color: var(--dust); }
-.divider { border: 0; border-top: 1px dashed var(--line-strong); margin: 0; }
 
 /* Fine print that folds away (trailer credits) */
 .fineprint { color: var(--dust); font-size: 0.9rem; }
@@ -746,9 +806,6 @@ a.frame { display: block; }
 .facts dt { color: var(--dim); font-weight: 700; font-size: 0.95rem; }
 .facts dd { margin: 0; }
 @media (max-width: 560px) { .facts { grid-template-columns: 1fr; gap: 2px; } .facts dd { margin-bottom: 12px; } }
-.asset .preview { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 8px; background: #111; padding: 16px; }
-.asset .preview { position: relative; overflow: hidden; }
-.asset .preview img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; }
 .swatches { display: flex; flex-wrap: wrap; gap: 12px; }
 .swatch { display: grid; grid-template-columns: 44px auto; gap: 4px 12px; align-items: center; padding: 10px 14px 10px 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
 .swatch i { grid-row: span 2; width: 44px; height: 44px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15); }
@@ -792,7 +849,9 @@ a.frame { display: block; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .site-footer a { color: var(--dust); text-decoration: none; }
 .site-footer a:hover { color: var(--bone); text-decoration: underline; }
-.site-footer .legal { max-width: none; grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 18px; color: var(--dim); font-size: 0.875rem; }
+.site-footer .legal { max-width: none; grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 24px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--dim); font-size: 0.875rem; }
+/* The studio's sign-off, at the end of every page */
+.site-footer .sign-off { font-family: var(--display); font-weight: 600; font-size: 1.6rem; line-height: 1.15; color: var(--bone); }
 @media (max-width: 700px) { .site-footer .wrap { grid-template-columns: 1fr 1fr; } .site-footer .about { grid-column: 1 / -1; } }
 
 /* ---------- Page transitions ---------- */

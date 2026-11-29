@@ -24,7 +24,7 @@ Open a pull request; merging to `main` publishes in about a minute.
 node tools/new-game.mjs star-farm "Star Farm" "A cozy farming game on a drifting space station." --status dev --accent water
 ```
 
-This creates `site/<slug>/index.html` and adds a row to the home page's game list ("Keep playing"), a section to the All games page (`/games/`), a link to every footer and an entry to the sitemap. Then:
+This creates `site/<slug>/index.html` and adds a row to the home page's game list ("Keep playing"), a row in the table and a band on the All games page (`/games/`), a link to every footer and an entry to the sitemap. Then:
 
 1. Add the cover image at `site/<slug>/img/cover.png` (16:9, about 1280×720).
 2. Fill in the remaining `{{PLACEHOLDERS}}` it lists. The checker won't pass until they're done.
@@ -42,7 +42,7 @@ A new **Levitating Larry** game also goes in the header's Larry dropdown (`<deta
 3. **Keep playing** (`#games`): a game-select list, one row per game (`article.game-card` inside `.lineup`). The game's name is the row's main link; pointing at a row (or tabbing to it) shows a pixel cursor in the game's color.
 4. **Studio trailer** (`#trailer`) and **Work with us** (`#contact`).
 
-`/games/` lists every game with its details (genre, where to play, price). Keep it in step with the home rows; the checker fails if a home row has no section there.
+`/games/` starts with a table (game, what it is, where to play, price), then gives each game a full-width band in its own page's colors (`theme-valley`, space, `theme-stage`, `theme-leaf` on the `<section class="world">`). Keep it in step with the home rows; the checker fails if a home row has no section there.
 
 ## Visit stats
 
@@ -58,7 +58,8 @@ Empty means off, and only biosicstudios.com is counted (local previews never are
 
 - **Logo:** `site/assets/brand/`. The site uses the `.webp` files; the `.png` files are the press-kit downloads.
 - **Colors:** space black (`#0E1116`) with logo blue (`#0084C4` / `#3FA9E6`) for the studio. The home hero adds Hungerhold's dusk (`#694448`) and earth (`#221b17`), sampled from the hillside capture, with cream text (`#F3E7D7`).
-- **House style:** labels and buttons in sentence case (no all-caps eyebrows), no arrows on links, small corners (4 to 10px).
+- **House style:** caps only for game logotypes (HUNGERHOLD, ENCORE); every other title, label and button in sentence case, with no label above headings. No arrows on links, no "A · B" meta strings, small corners (4 to 10px). Lists under a rule (`.ruled`, `.downloads`, `.topics`) instead of cards.
+- **Studio pages** (`/games/`, `/press/`, `/contact/`, `/privacy/`, 404) stay in the studio's world: space black and logo blue. The footer signs off with "Thanks for floating by." on every page.
 - **Game accents:** each page sets `--accent` (Hungerhold `var(--ember)`, Levitating Larry `theme-sun`), and links, buttons and highlights follow it.
 - **Hungerhold page theme:** `<body class="theme-valley">` swaps the space-black surfaces for the ground under the game's valley, all sampled from real captures: soil `#2f2120` under the hero picture (the camp-dog capture's own bottom rows), earth `#221b17`, deeper earth `#1a1411` for alternate sections and the footer. The hero sets the tagline on the black strip (`#0b0907`) the game's title screen uses, and "About the goat" is drawn as the game's own speech box.
 - **Fonts:** Pixelify Sans for headings and buttons, Atkinson Hyperlegible Next for everything else.

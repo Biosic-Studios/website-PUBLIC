@@ -5,8 +5,8 @@
 //   node tools/new-game.mjs star-farm "Star Farm" "A cozy farming game on a drifting space station." --status dev --accent water
 //
 // It creates site/<slug>/index.html from tools/game-page.template.html, then adds a
-// row to the home page's "Keep playing" game list, a section to the All games page
-// (/games/), a link to every footer, and an entry to sitemap.xml. Anything it can't know (cover art, features, links) is left as a
+// row to the home page's "Keep playing" game list, a table row and a band on the All
+// games page (/games/), a link to every footer, and an entry to sitemap.xml. Anything it can't know (cover art, features, links) is left as a
 // {{PLACEHOLDER}} that tools/check-site.mjs flags until you fill it in.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,18 +15,12 @@ const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const SITE = path.join(REPO, 'site');
 const TEMPLATE = path.join(REPO, 'tools', 'game-page.template.html');
 
-const STATUS = {
-  dev: '<span class="badge dev">In development</span>',
-  play: '<span class="badge live">Play free</span>',
-  classic: '<span class="badge classic">Classic</span>',
-  soon: '<span class="badge soon">Coming soon</span>',
-};
-// The same status as a short line for the home page's game list ("Keep playing").
+// --status: what the game's status line says on the home list and /games/.
 const STATUS_LINE = { dev: 'In development.', play: 'Free to play.', classic: 'A classic.', soon: 'Coming soon.' };
 const ACCENTS = ['ember', 'sun', 'leaf', 'water', 'sky-hi'];
 
 function fail(msg) {
-  console.error(`✗ ${msg}\n\nUsage: node tools/new-game.mjs <slug> "<Name>" "<one-line pitch>" [--status ${Object.keys(STATUS).join('|')}] [--accent ${ACCENTS.join('|')}]`);
+  console.error(`✗ ${msg}\n\nUsage: node tools/new-game.mjs <slug> "<Name>" "<one-line pitch>" [--status ${Object.keys(STATUS_LINE).join('|')}] [--accent ${ACCENTS.join('|')}]`);
   process.exit(1);
 }
 
@@ -41,7 +35,7 @@ for (let i = 0; i < args.length; i++) {
 const [slug, name, pitch] = positional;
 if (!slug || !name || !pitch) fail('Need a slug, a name and a one-line pitch.');
 if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) fail(`Slug "${slug}" must be lowercase letters/numbers with dashes, e.g. star-farm.`);
-if (!STATUS[opts.status]) fail(`Unknown --status "${opts.status}".`);
+if (!STATUS_LINE[opts.status]) fail(`Unknown --status "${opts.status}".`);
 if (!ACCENTS.includes(opts.accent)) fail(`Unknown --accent "${opts.accent}".`);
 if (fs.existsSync(path.join(SITE, slug))) fail(`site/${slug}/ already exists.`);
 if (pitch.length < 20) fail('Make the pitch at least 20 characters; it doubles as the Google description.');
@@ -51,7 +45,6 @@ const NAME = esc(name);
 const CAPS = esc(name.toUpperCase());
 const PITCH = esc(pitch);
 const accent = `var(--${opts.accent})`;
-const badge = STATUS[opts.status];
 const cover = `/${slug}/img/cover.png`;
 
 // Insert `block` on its own line just above the line containing `marker`.
@@ -95,16 +88,18 @@ insertAbove(home, '<!-- games:cards:end', `<article class="game-card" data-game=
 </article>
 `);
 
-// ---- 2b. The All games page: a section with the basics
-insertAbove(path.join(SITE, 'games', 'index.html'), '<!-- games:list:end', `<section class="game-entry" id="${slug}" data-game="${slug}" aria-labelledby="${slug}-h" style="--accent: ${accent}">
-  <div class="wrap split">
-    <a class="frame" href="/${slug}/" tabindex="-1" aria-hidden="true">
+// ---- 2b. The All games page: a row in the table, and a band with the basics
+const catalog = path.join(SITE, 'games', 'index.html');
+insertAbove(catalog, '<!-- games:table:end', `<tr style="--accent: ${accent}"><th scope="row"><a href="#${slug}">${NAME}</a></th><td>${PITCH}</td><td data-label="Play">{{WHERE_TO_PLAY e.g. Browser on itch.io}}</td><td data-label="Price">{{PRICE e.g. Free}}</td></tr>`);
+insertAbove(catalog, '<!-- games:list:end', `<section class="world" id="${slug}" data-game="${slug}" aria-labelledby="${slug}-h" style="--accent: ${accent}">
+  <div class="wrap world-grid">
+    <a class="world-art frame" href="/${slug}/" tabindex="-1" aria-hidden="true">
       <span class="fallback">${CAPS}</span>
       <img src="${cover}" loading="lazy" decoding="async" alt="">
     </a>
-    <div class="stack">
-      <div class="badges">${badge}</div>
+    <div class="world-copy">
       <h2 id="${slug}-h">${NAME}</h2>
+      <p class="status">${STATUS_LINE[opts.status]}</p>
       <p>${PITCH}</p>
       <div class="btns"><a class="btn primary" href="/${slug}/">See ${NAME}</a></div>
     </div>
@@ -128,12 +123,12 @@ fs.writeFileSync(sitemap, fs.readFileSync(sitemap, 'utf8')
 const left = [...new Set(page.match(/\{\{[^}]+\}\}/g) || [])];
 console.log(`✓ Added ${name}:
   • site/${slug}/index.html (new page)
-  • a row in the home page's game list (Keep playing) and a section on /games/
+  • a row in the home page's game list (Keep playing), and a table row and band on /games/
   • footer link on ${footerFiles.length} files, sitemap entry
 
 Next:
   1. Put the cover image at site/${slug}/img/cover.png (16:9, ~1280×720).
-  2. Fill in the ${left.length} remaining placeholders in site/${slug}/index.html:
+  2. Fill in the ${left.length} remaining placeholders in site/${slug}/index.html (and 2 in the /games/ table row):
      ${left.join(', ')}
      (delete the trailer section if there's no video yet)
   3. Point the home row's links at a store or play link if it has one.

@@ -20,6 +20,8 @@
   `style="--accent: var(--ember)"`, Larry `class="theme-sun"`).
   Hungerhold's page also has `class="theme-valley"` on `<body>`: it remaps the
   shared tokens to warm earth tones sampled from the game (see `site.css`).
+  Encore adds `theme-stage` (curtain red from Larry's cape). Draw Larry big
+  with `.larry-big` and a whole-number `--px` scale so his pixels stay square.
 - Header and footer are duplicated in every page and in
   `tools/game-page.template.html`; the checker fails if they drift.
 - The header's "Levitating Larry" dropdown is a `<details class="menu">`

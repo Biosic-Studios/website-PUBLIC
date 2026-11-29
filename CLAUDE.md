@@ -18,6 +18,8 @@
   (`site/assets/site.js`). Reuse existing tokens and classes before adding new ones.
 - Every page sets `--accent` (default logo blue; Hungerhold
   `style="--accent: var(--ember)"`, Larry `class="theme-sun"`).
+  Hungerhold's page also has `class="theme-valley"` on `<body>`: it remaps the
+  shared tokens to warm earth tones sampled from the game (see `site.css`).
 - Header and footer are duplicated in every page and in
   `tools/game-page.template.html`; the checker fails if they drift.
 - The header's "Levitating Larry" dropdown is a `<details class="menu">`
@@ -43,5 +45,9 @@
 - Contact is `partners@biosicstudios.com` via `mailto:` links with a
   subject. `/contact/?topic=<partner|business|ai|press|playtest|art>` preselects a topic
   (`playtest` is now "Hungerhold feedback"; the key stays so old links work).
+- Home hero (`.valley`): `--dusk` and `--earth` are the hillside capture's own
+  top and bottom rows, so the screenshot joins the page with no seam and no
+  scrim. If that picture changes, re-sample both. Keep labels in sentence case
+  and links without arrows.
 - Before pushing: `node tools/check-site.mjs`, and preview at desktop and
   ~390px width with no horizontal scroll. Merging to `main` deploys.
